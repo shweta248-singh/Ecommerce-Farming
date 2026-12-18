@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import { useState } from 'react'
 import { db } from '../lib/mongoClient'
-import { validateEmail, normalizeEmail } from '../utils/authUtils'
+import { validateEmail } from '../utils/authUtils'
 import { useLanguage } from '../context/LanguageContext'
 import '../components/landing.css'
 

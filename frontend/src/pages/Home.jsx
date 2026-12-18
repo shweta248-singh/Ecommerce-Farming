@@ -1,5 +1,4 @@
-import { useEffect } from 'react'
-import { useNavigate, Link } from 'react-router-dom'
+import { Link } from 'react-router-dom'
 import { useLanguage } from '../context/LanguageContext'
 import Hero from '../components/Hero'
 import Features from '../components/Features'

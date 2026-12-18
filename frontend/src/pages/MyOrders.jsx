@@ -156,7 +156,7 @@ export default function MyOrders() {
               const payInfo = getPayInfo(payStatusKey)
 
               return (
-                <div key={order?.id ?? Math.random()} className="order-card">
+                <div key={order?.id || `${order?.created_at || "order"}-${orderId}`} className="order-card">
                   <div className="order-card-top">
                     <div className="order-meta">
                       <div>

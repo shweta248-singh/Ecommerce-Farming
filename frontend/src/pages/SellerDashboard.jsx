@@ -4,18 +4,6 @@ import { db } from "../lib/mongoClient";
 import "../components/landing.css";
 
 /* ── helpers ─────────────────────────────────────────────────── */
-function createSlug(name) {
-  return (
-    name
-      .toLowerCase()
-      .trim()
-      .replace(/[^a-z0-9]+/g, "-")
-      .replace(/(^-|-$)+/g, "") +
-    "-" +
-    Date.now()
-  );
-}
-
 async function getCurrentUser() {
   const { data } = await db.auth.currentUser();
   if (data?.user) return data.user;
@@ -40,7 +28,6 @@ function Toggle({ checked, onChange }) {
 export default function SellerDashboard() {
   const navigate = useNavigate();
   const [user, setUser]           = useState(null);
-  const [categories, setCategories] = useState([]);
   const [products, setProducts]   = useState([]);
   const [orders, setOrders]       = useState([]);
   const [activeTab, setActiveTab] = useState("add");
@@ -53,9 +40,6 @@ export default function SellerDashboard() {
 
   const [loading, setLoading]   = useState(false);
   const [message, setMessage]   = useState({ text: "", type: "" });
-
-  /* ── init ── */
-  useEffect(() => { init(); }, []);
 
   async function init() {
     const u = await getCurrentUser();
@@ -73,6 +57,10 @@ export default function SellerDashboard() {
     if (prodRes.data) setProducts(prodRes.data);
     if (ordRes.data)  setOrders(ordRes.data);
   }
+
+  useEffect(() => {
+    init();
+  }, []);
 
   /* ── form ── */
   function handleChange(e) {
