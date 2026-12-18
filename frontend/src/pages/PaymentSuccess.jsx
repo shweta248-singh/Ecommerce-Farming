@@ -27,10 +27,6 @@ export default function PaymentSuccess() {
   // Persistence: Read from state or localStorage
   const orderId = state?.orderId || localStorage.getItem('lastOrderId')
   const amount  = state?.amount  || localStorage.getItem('lastOrderAmount') || 0
-  const method  = state?.method  || 'cod'
-
-  console.log("PAYMENT SUCCESS ORDER ID:", orderId);
-
   const [processing, setProcessing] = useState(false)
   const [copied, setCopied] = useState(false)
 
@@ -78,7 +74,7 @@ export default function PaymentSuccess() {
 
     setProcessing(true)
     try {
-      const response = await axios.patch(
+      await axios.patch(
         `${API_BASE_URL}/orders/${orderId}/payment-status`,
         {
           transaction_id: transactionId,

@@ -14,23 +14,41 @@ const COLORS = {
   glassBorder: "rgba(102, 187, 106, 0.5)",
 };
 
+function BotAvatar() {
+  return (
+    <div style={{
+      width: 36, height: 36, borderRadius: "50%", background: "#e8f5e9", display: "flex", alignItems: "center", justifyContent: "center",
+      boxShadow: "0 2px 5px rgba(0,0,0,0.05)", border: "1px solid rgba(46,125,50,0.1)", flexShrink: 0
+    }}>
+      <span style={{ fontSize: 18 }}>🌿</span>
+    </div>
+  );
+}
+
+function UserAvatar() {
+  return (
+    <div style={{
+      width: 36, height: 36, borderRadius: "50%", background: "#1b5e20", display: "flex", alignItems: "center", justifyContent: "center",
+      boxShadow: "0 2px 5px rgba(0,0,0,0.1)", flexShrink: 0
+    }}>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+        <circle cx="12" cy="7" r="4"></circle>
+      </svg>
+    </div>
+  );
+}
+
 export default function Chatbot() {
   const { t, i18n } = useTranslation();
   const [open, setOpen] = useState(false);
   const [visible, setVisible] = useState(false);
-  const [messages, setMessages] = useState([]);
+  const [messages, setMessages] = useState(() => [{ type: "bot", text: t('chatbot.title') + " 👋" }]);
   const [input, setInput] = useState("");
   const [typing, setTyping] = useState(false);
-  const [isIdleBouncing, setIsIdleBouncing] = useState(true);
+  const isIdleBouncing = !open && messages.length <= 1;
   const chatEndRef = useRef(null);
   const [jump, setJump] = useState(false);
-
-  // Initialize first message on load or language change
-  useEffect(() => {
-    if (messages.length <= 1) {
-      setMessages([{ type: "bot", text: t('chatbot.title') + " 👋" }]);
-    }
-  }, [i18n.language]);
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -107,15 +125,6 @@ export default function Chatbot() {
     }
   }, [messages, typing, visible]);
 
-  useEffect(() => {
-    if (open || messages.length > 1) {
-      setIsIdleBouncing(false);
-    } else {
-      const timer = setTimeout(() => setIsIdleBouncing(true), 20000);
-      return () => clearTimeout(timer);
-    }
-  }, [open, messages]);
-
   // 3. 🔥 SEND MESSAGE
   const sendMessage = async (textParam) => {
     const text = textParam || input;
@@ -159,28 +168,6 @@ export default function Chatbot() {
     fertilizer: t('chatbot.fertilizer'),
     disease: t('chatbot.disease')
   });
-
-  // Bot & User Avatar Components
-  const BotAvatar = () => (
-    <div style={{
-      width: 36, height: 36, borderRadius: "50%", background: "#e8f5e9", display: "flex", alignItems: "center", justifyContent: "center",
-      boxShadow: "0 2px 5px rgba(0,0,0,0.05)", border: "1px solid rgba(46,125,50,0.1)", flexShrink: 0
-    }}>
-      <span style={{ fontSize: 18 }}>🌿</span>
-    </div>
-  );
-
-  const UserAvatar = () => (
-    <div style={{
-      width: 36, height: 36, borderRadius: "50%", background: "#1b5e20", display: "flex", alignItems: "center", justifyContent: "center",
-      boxShadow: "0 2px 5px rgba(0,0,0,0.1)", flexShrink: 0
-    }}>
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
-        <circle cx="12" cy="7" r="4"></circle>
-      </svg>
-    </div>
-  );
 
   // UI Structure
   return (

@@ -1,5 +1,5 @@
 import { Link, useNavigate } from "react-router-dom";
-import { useState, useEffect } from 'react'
+import { useState } from 'react'
 import { db } from '../lib/mongoClient'
 import { useLanguage } from '../context/LanguageContext'
 import '../components/landing.css'
@@ -7,22 +7,15 @@ import '../components/landing.css'
 export default function ResetPassword() {
   const navigate = useNavigate()
   const { t } = useLanguage()
+  const resetToken = new URLSearchParams(window.location.search).get('token')
 
   const [password, setPassword] = useState('')
   const [confirmPassword, setConfirmPassword] = useState('')
   const [showPassword, setShowPassword] = useState(false)
   const [loading, setLoading] = useState(false)
-  const [error, setError] = useState('')
+  const [error, setError] = useState(resetToken ? '' : (t('auth.error_no_session') || "Invalid or expired reset session. Please request a new link."));
   const [success, setSuccess] = useState('')
-  const [checkingSession, setCheckingSession] = useState(true)
-  const resetToken = new URLSearchParams(window.location.search).get('token')
-
-  useEffect(() => {
-    if (!resetToken) {
-      setError(t('auth.error_no_session') || "Invalid or expired reset session. Please request a new link.");
-    }
-    setCheckingSession(false);
-  }, [resetToken, t]);
+  const [checkingSession] = useState(false)
 
   async function handleSubmit(event) {
     event.preventDefault();

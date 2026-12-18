@@ -2,7 +2,7 @@ import express from "express";
 import cors from "cors";
 import helmet from "helmet";
 import morgan from "morgan";
-import rateLimit from "express-rate-limit";
+import { rateLimit } from "express-rate-limit";
 
 import chatRoutes from "./routes/chat.js";
 import authOtpRoutes from "./routes/authOtpRoutes.js";

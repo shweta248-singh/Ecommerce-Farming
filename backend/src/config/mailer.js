@@ -51,8 +51,6 @@ export const verifyMailer = async () => {
   }
 };
 
-verifyMailer();
-
 export const sendMail = async ({ to, subject, html, text }) => {
   if (!process.env.SMTP_USER || !process.env.SMTP_PASS) {
     throw new Error("SMTP_USER or SMTP_PASS missing in backend .env");
