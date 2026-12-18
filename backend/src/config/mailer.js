@@ -6,11 +6,22 @@ dotenv.config();
 
 dns.setDefaultResultOrder("ipv4first");
 
-const requiredEnv = ["SMTP_HOST", "SMTP_USER", "SMTP_PASS"];
+const hasHttpEmailProvider = [
+  "BREVO_API_KEY",
+  "RESEND_API_KEY",
+  "SENDGRID_API_KEY",
+].some((key) => process.env[key]);
+const isProduction = process.env.RENDER || process.env.NODE_ENV === "production";
 
-for (const key of requiredEnv) {
-  if (!process.env[key]) {
-    console.warn(`Missing email env: ${key}`);
+if (isProduction && !hasHttpEmailProvider) {
+  console.warn(
+    "Missing email provider env: configure BREVO_API_KEY, RESEND_API_KEY, or SENDGRID_API_KEY"
+  );
+} else if (!hasHttpEmailProvider) {
+  for (const key of ["SMTP_HOST", "SMTP_USER", "SMTP_PASS"]) {
+    if (!process.env[key]) {
+      console.warn(`Missing email env: ${key}`);
+    }
   }
 }
 
